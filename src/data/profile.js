@@ -1,0 +1,57 @@
+// Centralized Profile & Bio Data for Utkarsh Patwa
+import utkarshPhoto from '../assets/profile/utkarsh_patwa.jpg';
+
+export const profileData = {
+  name: "Utkarsh Patwa",
+  photo: utkarshPhoto,
+  role: "CSE — AI/ML Student",
+
+  website: "https://utkarshpatwa.online",
+  domain: "utkarshpatwa.online",
+  currentStatus: "2nd Year B.Tech CSE (AI/ML) Student",
+  college: "Mirai School of Technology",
+  degree: "B.Tech Computer Science & Engineering — Artificial Intelligence & Machine Learning",
+  university: "AKTU (Dr. A.P.J. Abdul Kalam Technical University)",
+  location: "Delhi, India",
+  currentYear: "2nd Year",
+  level: "DEVELOPER (LEVEL 02)",
+  mission: "BUILDING • LEARNING • EXPLORING",
+  tagline: "Code. Build. Break. Rebuild.",
+  subTagline: "Engineering intelligent digital realms, algorithmic problem solving & modern web architectures.",
+  
+  bio: {
+    lead: "Second-year B.Tech CSE (AI/ML) student at Mirai School of Technology & AKTU with an insatiable hunger to construct high-performance digital systems.",
+    paragraphs: [
+      "I approach software engineering with a builder's curiosity and a problem solver's rigor. My focus spans foundational computer science in C/C++, modern full-stack web applications with React and Node.js, and the burgeoning horizons of Artificial Intelligence and Machine Learning.",
+      "Rather than claiming false mastery, I embrace continuous evolution: testing ideas through code, analyzing data with clarity, and crafting interactive digital experiences that challenge conventional boundaries.",
+    ],
+    highlights: [
+      { label: "Core Foundation", value: "C / C++ / Python / Data Structures" },
+      { label: "Web Engineering", value: "React / Node.js / Modern Full-Stack" },
+      { label: "Specialization", value: "Artificial Intelligence & Machine Learning" },
+      { label: "Current Focus", value: "Algorithmic Problem Solving & System Design" },
+    ],
+  },
+
+  stats: [
+    { label: "Current Year", value: "2nd Year", detail: "B.Tech CSE-AI/ML" },
+    { label: "Mirai SGPA (Sem 2)", value: "8.0", detail: "Peak Semester Performance" },
+    { label: "JEE Main", value: "90%", detail: "National Benchmark" },
+    { label: "Code Arenas", value: "4+", detail: "Active Problem Solving" },
+  ],
+
+  playerAttributes: [
+    { subject: "Problem Solving", A: 85, fullMark: 100 },
+    { subject: "Web Development", A: 88, fullMark: 100 },
+    { subject: "Core CS & DSA", A: 80, fullMark: 100 },
+    { subject: "AI/ML Curiosity", A: 78, fullMark: 100 },
+    { subject: "System Architecture", A: 75, fullMark: 100 },
+    { subject: "Speed & Agility", A: 82, fullMark: 100 },
+  ],
+
+  contact: {
+    email: "utkarshpatwa393@gmail.com", // Configurable
+    location: "Delhi, India",
+    availability: "Open to Internships, Hackathons & Collaborations",
+  },
+};
