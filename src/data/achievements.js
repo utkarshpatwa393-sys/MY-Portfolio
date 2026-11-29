@@ -20,7 +20,7 @@ export const achievementsData = [
     status: "Verified",
     description: "Achieved a competitive 90 percentile in the premier engineering entrance examination among hundreds of thousands of candidates.",
     metrics: "90.0 Percentile",
-    glowColor: "red",
+    glowColor: "cyan",
     isClassified: false,
   },
   {
@@ -33,7 +33,7 @@ export const achievementsData = [
     status: "Verified",
     description: "Accelerated from 6.2 to an impressive 8.0 SGPA in Semester 2, demonstrating rapid adaptation and technical mastery.",
     metrics: "8.0 SGPA",
-    glowColor: "crimson",
+    glowColor: "purple",
     isClassified: false,
   },
   {
@@ -46,7 +46,7 @@ export const achievementsData = [
     status: "Verified",
     description: "Secured 89.2% aggregate in the Physics, Chemistry, and Mathematics (PCM) stream.",
     metrics: "89.2%",
-    glowColor: "crimson",
+    glowColor: "purple",
     isClassified: false,
   },
   {
@@ -59,7 +59,7 @@ export const achievementsData = [
     status: "Verified",
     description: "Secured 87.4% aggregate with strong performance across STEM and analytical subjects.",
     metrics: "87.4%",
-    glowColor: "crimson",
+    glowColor: "purple",
     isClassified: false,
   },
   {
@@ -72,7 +72,7 @@ export const achievementsData = [
     status: "Ongoing",
     description: "Continuous daily practice in data structures, algorithms, and contest problem solving across 3 leading arenas.",
     metrics: "4+ Platforms",
-    glowColor: "amber",
+    glowColor: "cyan",
     isClassified: false,
   },
   {

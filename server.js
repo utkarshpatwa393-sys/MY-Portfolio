@@ -137,8 +137,8 @@ app.post('/api/contact', async (req, res) => {
       });
     }
 
-    // If local dev without credentials configured yet, log transmission and provide instructions
-    console.log('\n[INCOMING TRANSMISSION]', {
+    // If credentials are not configured yet, log transmission and inform client honestly
+    console.log('\n[INCOMING TRANSMISSION LOGGED (SMTP credentials not yet configured in .env)]', {
       name: cleanName,
       email: cleanEmail,
       subject: cleanSubject,
@@ -146,12 +146,11 @@ app.post('/api/contact', async (req, res) => {
       timestamp: new Date().toISOString(),
     });
 
-    // Provide successful acknowledgement for development log
-    return res.json({
-      success: true,
-      message: 'TRANSMISSION RECEIVED',
-      dispatchedVia: 'DEV_GATEWAY_LOG',
-      note: 'To route via live SMTP, configure SMTP_USER and SMTP_PASS in .env',
+    return res.status(503).json({
+      success: false,
+      error: 'Backend SMTP credentials not configured in .env. Configure SMTP_USER and SMTP_PASS or use automated web gateway.',
+      needsSmtpConfig: true,
+      loggedLocally: true,
     });
 
   } catch (error) {

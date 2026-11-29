@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Send,
   Mail,
   Copy,
   Check,
-  Radio,
   Sparkles,
-  ShieldCheck,
   AlertCircle,
   ExternalLink,
+  MessageSquare,
+  ArrowUpRight,
 } from 'lucide-react';
 import {
   GithubIcon,
@@ -23,7 +23,13 @@ import SectionHeading from '../common/SectionHeading';
 import CardTilt from '../common/CardTilt';
 import { profileData } from '../../data/profile';
 import { socialLinks } from '../../data/socialLinks';
-import { sendTransmission } from '../../services/contactService';
+import {
+  sendTransmission,
+  getMailtoUrl,
+  getGmailComposeUrl,
+  copyTransmissionPayload,
+  RECIPIENT_EMAIL,
+} from '../../services/contactService';
 
 export default function TransmitMessage({ soundEffects }) {
   const [formData, setFormData] = useState({
@@ -35,13 +41,25 @@ export default function TransmitMessage({ soundEffects }) {
 
   const [status, setStatus] = useState('idle'); // 'idle' | 'transmitting' | 'received' | 'error'
   const [errorMessage, setErrorMessage] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [successSource, setSuccessSource] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPayload, setCopiedPayload] = useState(false);
+  const [isActivationPending, setIsActivationPending] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(profileData.contact.email);
-    setCopied(true);
+    setCopiedEmail(true);
     if (soundEffects?.playClick) soundEffects.playClick(750);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopiedEmail(false), 2200);
+  };
+
+  const handleCopyPayload = async () => {
+    const ok = await copyTransmissionPayload(formData);
+    if (ok) {
+      setCopiedPayload(true);
+      if (soundEffects?.playClick) soundEffects.playClick(750);
+      setTimeout(() => setCopiedPayload(false), 2200);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -51,91 +69,123 @@ export default function TransmitMessage({ soundEffects }) {
     // Client-side Validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus('error');
-      setErrorMessage('TRANSMISSION FAILED — ALL MANDATORY FIELDS REQUIRED');
+      setErrorMessage('Please fill in all required fields (Name, Email, Message).');
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (!emailRegex.test(formData.email.trim())) {
       setStatus('error');
-      setErrorMessage('TRANSMISSION FAILED — INVALID EMAIL FORMAT');
+      setErrorMessage('Please enter a valid email address.');
       return;
     }
 
     setStatus('transmitting');
     setErrorMessage('');
+    setIsActivationPending(false);
 
     const result = await sendTransmission(formData);
 
     if (result.success) {
       setStatus('received');
+      setSuccessSource(result.source || 'automated-gateway');
       if (soundEffects?.playTransmissionSuccess) {
         soundEffects.playTransmissionSuccess();
       }
       setFormData({ name: '', email: '', subject: '', message: '' });
     } else {
       setStatus('error');
-      setErrorMessage(result.error || 'TRANSMISSION FAILED — PLEASE TRY AGAIN');
+      setErrorMessage(result.error || 'Failed to deliver message. Please use the instant Gmail button below.');
+      if (result.needsActivation) {
+        setIsActivationPending(true);
+      }
     }
   };
 
-
   return (
-    <section id="contact" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section id="contact" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <SectionHeading
-        tag="TRANSMISSION ARRAY"
-        number="10"
-        title="TRANSMIT MESSAGE"
-        subtitle="Initiate encrypted communication for internships, hackathon collaborations, high-impact engineering, or technical exchanges."
+        tag="GET IN TOUCH"
+        number="09"
+        title="Contact & Collaboration"
+        subtitle="Open for Summer 2025/2026 internships, full-stack projects, and technical discussions."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
         
-        {/* Left Column: Direct Communication Hub (5 cols) */}
+        {/* Left Column: Direct Contact Details & 1-Click Gmail (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <CardTilt className="p-6 sm:p-8 rounded-xl bg-[#09070c]/90 border border-red-950/80 shadow-2xl hud-border">
-            <div className="flex items-center gap-2 text-red-500 font-mono text-xs font-bold uppercase tracking-wider mb-4">
-              <Radio className="w-4 h-4 animate-pulse" />
-              DIRECT FREQUENCY COORDINATES
-            </div>
-
-            <h3 className="font-cinzel text-xl font-bold text-white mb-2">
-              ESTABLISH CONNECTION
+          <CardTilt className="p-6 sm:p-8 rounded-2xl bg-[#111111] border border-[#27272A] shadow-xl">
+            <h3 className="font-space text-xl font-bold text-white mb-2">
+              Let's Connect
             </h3>
-            <p className="text-xs text-slate-400 font-light leading-relaxed mb-6">
-              I am actively seeking software engineering internships, research collaborations in AI/ML, and high-energy hackathon sprints.
+            <p className="text-xs sm:text-sm text-[#A1A1AA] font-light leading-relaxed mb-6">
+              I am actively seeking software engineering internships, AI/ML research collaborations, and hackathon teams. Have an opportunity or question? Reach out!
             </p>
 
             {/* Email Copy Box */}
-            <div className="p-3.5 rounded-lg bg-black/60 border border-red-900/40 flex items-center justify-between gap-2 mb-6">
+            <div className="p-3.5 rounded-xl bg-[#0A0A0A] border border-[#27272A] flex items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2.5 overflow-hidden">
-                <Mail className="w-4 h-4 text-red-500 flex-shrink-0" />
+                <Mail className="w-4 h-4 text-[#7C3AED] flex-shrink-0" />
                 <span className="font-mono text-xs text-white truncate">
                   {profileData.contact.email}
                 </span>
               </div>
-              <button
-                onClick={handleCopyEmail}
-                className="p-1.5 rounded bg-red-950/60 hover:bg-red-600 text-slate-300 hover:text-white transition-colors"
-                title="Copy Email Address"
-                aria-label="Copy Email"
-              >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-              </button>
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                <a
+                  href={`mailto:${profileData.contact.email}`}
+                  className="p-1.5 rounded-lg bg-[#111111] hover:bg-[#7C3AED]/20 border border-[#27272A] hover:border-[#7C3AED] text-slate-300 hover:text-white transition-colors"
+                  title="Open default email app"
+                  aria-label="Send direct email"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  onClick={handleCopyEmail}
+                  className="p-1.5 rounded-lg bg-[#111111] hover:bg-[#7C3AED]/20 border border-[#27272A] hover:border-[#7C3AED] text-slate-300 hover:text-white transition-colors"
+                  title="Copy email address"
+                  aria-label="Copy email"
+                >
+                  {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
 
-            {/* Quick Status Pill */}
-            <div className="p-3 rounded bg-red-950/20 border border-red-950/60 text-xs font-mono text-slate-300 flex items-center gap-2 mb-6">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span>{profileData.contact.availability}</span>
-            </div>
-
-            {/* Social Grid */}
-            <div>
-              <span className="block font-mono text-[10px] text-slate-500 uppercase tracking-widest mb-3">
-                ARENA CHANNELS:
+            {/* Instant Pre-Filled Gmail Dispatch Button */}
+            <div className="p-4 rounded-xl bg-[#0A0A0A] border border-[#7C3AED]/30 mb-6">
+              <span className="block font-mono text-[10px] text-[#06B6D4] uppercase tracking-wider mb-2 font-bold">
+                GUARANTEED DIRECT INBOX DISPATCH:
               </span>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="flex flex-col gap-2">
+                <a
+                  href={getGmailComposeUrl(formData)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-[#EA4335]/15 hover:bg-[#EA4335]/25 border border-[#EA4335]/40 text-white font-mono text-xs font-semibold flex items-center justify-between transition-all"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#EA4335]" />
+                    <span>Open in Gmail (Pre-filled)</span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#EA4335]" />
+                </a>
+
+                <a
+                  href={getMailtoUrl(formData)}
+                  className="w-full py-2 px-3 rounded-lg bg-[#111111] hover:bg-[#161616] border border-[#27272A] text-slate-300 hover:text-white font-mono text-[11px] flex items-center justify-between transition-colors"
+                >
+                  <span>Use Default Mail App</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-zinc-500" />
+                </a>
+              </div>
+            </div>
+
+            {/* Direct Social Channels */}
+            <div>
+              <span className="block font-mono text-[11px] text-[#A1A1AA] uppercase tracking-wider mb-3">
+                Connect on Social Networks:
+              </span>
+              <div className="flex flex-wrap gap-2">
                 {socialLinks.filter(s => s.url).map((item) => {
                   let IconComponent = ExternalLink;
                   if (item.id === 'github') IconComponent = GithubIcon;
@@ -151,13 +201,11 @@ export default function TransmitMessage({ soundEffects }) {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded bg-black/50 border border-slate-800 hover:border-red-500 hover:text-white text-slate-400 text-xs font-mono flex items-center justify-between transition-all"
+                      className="p-2.5 rounded-xl bg-[#0A0A0A] border border-[#27272A] hover:border-[#7C3AED] hover:text-white text-[#A1A1AA] transition-colors"
+                      title={item.name}
+                      aria-label={item.name}
                     >
-                      <span className="flex items-center gap-1.5 truncate">
-                        <IconComponent className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
-                        <span>{item.name}</span>
-                      </span>
-                      <ExternalLink className="w-3 h-3 text-slate-500 flex-shrink-0" />
+                      <IconComponent className="w-4 h-4" />
                     </a>
                   );
                 })}
@@ -166,128 +214,143 @@ export default function TransmitMessage({ soundEffects }) {
           </CardTilt>
         </div>
 
-        {/* Right Column: Encrypted Transmission Form (7 cols) */}
+        {/* Right Column: Direct Message Form (7 cols) */}
         <div className="lg:col-span-7">
-          <div className="p-6 sm:p-8 rounded-xl bg-[#09070c]/90 border border-slate-800 shadow-2xl relative overflow-hidden">
-            
-            <h3 className="font-cinzel text-xl font-bold text-white mb-2">
-              DISPATCH TRANSMISSION
+          <CardTilt className="p-6 sm:p-8 rounded-2xl bg-[#111111] border border-[#27272A] shadow-xl">
+            <h3 className="font-space text-xl font-bold text-white mb-1 flex items-center gap-2">
+              <MessageSquare className="w-5 h-5 text-[#8B5CF6]" />
+              Send a Direct Message
             </h3>
-            <p className="text-xs font-mono text-slate-400 mb-6">
-              Send a direct message to Utkarsh Patwa's command inbox.
+            <p className="text-xs text-[#A1A1AA] font-light mb-6">
+              Fill out the form below to deliver a message straight to Utkarsh's primary inbox.
             </p>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
-              
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Name */}
-                <div>
-                  <label className="block text-slate-400 uppercase tracking-wider mb-1.5">
-                    OPERATOR NAME *
+                <div className="space-y-1.5">
+                  <label className="block font-mono text-xs text-zinc-300">
+                    Your Name <span className="text-[#8B5CF6]">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Your name or organization"
-                    className="w-full px-3.5 py-2.5 rounded bg-black/60 border border-slate-800 focus:border-red-500 text-white placeholder-slate-600 focus:outline-none transition-colors"
+                    placeholder="e.g. Alex Rivera"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#0A0A0A] border border-[#27272A] text-white font-sans text-sm focus:outline-none focus:border-[#7C3AED] transition-colors placeholder:text-zinc-600"
                   />
                 </div>
 
                 {/* Email */}
-                <div>
-                  <label className="block text-slate-400 uppercase tracking-wider mb-1.5">
-                    RETURN FREQUENCY (EMAIL) *
+                <div className="space-y-1.5">
+                  <label className="block font-mono text-xs text-zinc-300">
+                    Your Email <span className="text-[#8B5CF6]">*</span>
                   </label>
                   <input
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="name@domain.com"
-                    className="w-full px-3.5 py-2.5 rounded bg-black/60 border border-slate-800 focus:border-red-500 text-white placeholder-slate-600 focus:outline-none transition-colors"
+                    placeholder="alex@company.com"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#0A0A0A] border border-[#27272A] text-white font-sans text-sm focus:outline-none focus:border-[#7C3AED] transition-colors placeholder:text-zinc-600"
                   />
                 </div>
               </div>
 
               {/* Subject */}
-              <div>
-                <label className="block text-slate-400 uppercase tracking-wider mb-1.5">
-                  TRANSMISSION SUBJECT
+              <div className="space-y-1.5">
+                <label className="block font-mono text-xs text-zinc-300">
+                  Subject / Topic
                 </label>
                 <input
                   type="text"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  placeholder="Opportunity / Collaboration / Inquiry"
-                  className="w-full px-3.5 py-2.5 rounded bg-black/60 border border-slate-800 focus:border-red-500 text-white placeholder-slate-600 focus:outline-none transition-colors"
+                  placeholder="Internship opportunity, project inquiry, etc."
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#0A0A0A] border border-[#27272A] text-white font-sans text-sm focus:outline-none focus:border-[#7C3AED] transition-colors placeholder:text-zinc-600"
                 />
               </div>
 
               {/* Message */}
-              <div>
-                <label className="block text-slate-400 uppercase tracking-wider mb-1.5">
-                  ENCRYPTED PAYLOAD (MESSAGE) *
+              <div className="space-y-1.5">
+                <label className="block font-mono text-xs text-zinc-300">
+                  Message <span className="text-[#8B5CF6]">*</span>
                 </label>
                 <textarea
                   required
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Write your transmission details..."
-                  className="w-full px-3.5 py-2.5 rounded bg-black/60 border border-slate-800 focus:border-red-500 text-white placeholder-slate-600 focus:outline-none transition-colors resize-none"
+                  placeholder="Share details about the role, project, or what you'd like to discuss..."
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#0A0A0A] border border-[#27272A] text-white font-sans text-sm focus:outline-none focus:border-[#7C3AED] transition-colors placeholder:text-zinc-600 resize-none"
                 />
               </div>
 
-              {/* Error Alert */}
-              {status === 'error' && (
-                <div className="p-3 rounded bg-red-950/60 border border-red-500 text-red-300 flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                  <span>{errorMessage}</span>
+              {/* Status Feedback Banner */}
+              {status === 'received' && (
+                <div className="p-4 rounded-xl bg-emerald-950/70 border border-emerald-500/50 text-emerald-200 text-xs font-mono space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-emerald-300">
+                    <Check className="w-4 h-4" />
+                    <span>Message Delivered Successfully!</span>
+                  </div>
+                  <p className="text-[11px] text-emerald-400 font-sans">
+                    Your message has been routed to Utkarsh's inbox ({RECIPIENT_EMAIL}). You'll receive a response promptly!
+                  </p>
                 </div>
               )}
 
-              {/* Success Alert */}
-              {status === 'received' && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="p-4 rounded bg-red-950/80 border-2 border-red-500 text-white shadow-[0_0_20px_rgba(229,9,20,0.5)]"
-                >
-                  <p className="font-bold text-red-400 text-sm mb-1 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-white animate-spin" />
-                    TRANSMISSION RECEIVED // FREQUENCY LOCKED
+              {status === 'error' && (
+                <div className="p-4 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs font-mono space-y-2">
+                  <div className="flex items-center gap-2 font-bold text-red-300">
+                    <AlertCircle className="w-4 h-4" />
+                    <span>Delivery Notice</span>
+                  </div>
+                  <p className="text-[11px] text-red-300 font-sans">
+                    {errorMessage}
                   </p>
-                  <p className="text-xs text-slate-300">
-                    Your transmission has been logged into the terminal queue. Utkarsh will respond promptly.
-                  </p>
-                </motion.div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <a
+                      href={getGmailComposeUrl(formData)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 rounded-lg bg-[#EA4335] text-white font-mono text-xs font-bold uppercase inline-flex items-center gap-1.5"
+                    >
+                      <span>Send via Gmail</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyPayload}
+                      className="px-3 py-1.5 rounded-lg bg-[#111111] border border-red-500/50 text-white font-mono text-xs inline-flex items-center gap-1.5"
+                    >
+                      <span>{copiedPayload ? 'Copied!' : 'Copy Form Content'}</span>
+                    </button>
+                  </div>
+                </div>
               )}
 
-              {/* Submit CTA */}
-              <div className="pt-2">
+              {/* Submit Button */}
+              <div className="pt-2 flex items-center justify-between">
                 <button
                   type="submit"
                   disabled={status === 'transmitting'}
-                  className="w-full py-3.5 px-6 rounded bg-gradient-to-r from-red-700 via-red-600 to-red-800 hover:from-red-600 hover:to-red-700 text-white font-cinzel font-bold text-sm tracking-widest uppercase transition-all duration-300 shadow-[0_0_20px_rgba(229,9,20,0.5)] hover:shadow-[0_0_35px_rgba(255,30,39,0.8)] disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white font-space font-semibold text-sm transition-all duration-200 shadow-[0_0_20px_rgba(124,58,237,0.4)] disabled:opacity-50 flex items-center gap-2"
                 >
-                  {status === 'transmitting' ? (
-                    <>
-                      <Radio className="w-4 h-4 animate-spin" />
-                      <span>ENCRYPTING & TRANSMITTING...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>SEND TRANSMISSION</span>
-                      <Send className="w-4 h-4" />
-                    </>
-                  )}
+                  <Send className={`w-4 h-4 ${status === 'transmitting' ? 'animate-pulse' : ''}`} />
+                  <span>{status === 'transmitting' ? 'Sending Message...' : 'Send Message'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopyPayload}
+                  className="text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+                >
+                  {copiedPayload ? '✓ Copied' : 'Copy Draft'}
                 </button>
               </div>
             </form>
-          </div>
+          </CardTilt>
         </div>
 
       </div>

@@ -16,8 +16,8 @@ export const codingPlatformsConfig = [
     roleTitle: "Cybernetic Architect",
     avatar: githubAvatar,
     statusBadge: "Active Repos",
-    themeColor: "#e50914",
-    accentGlow: "rgba(229, 9, 20, 0.45)",
+    themeColor: "#7C3AED",
+    accentGlow: "rgba(124, 58, 237, 0.45)",
     ratingLabel: "PUBLIC REPOSITORIES",
     fallbackRating: "Verified Profile",
     metrics: [
@@ -56,8 +56,8 @@ export const codingPlatformsConfig = [
     roleTitle: "Arena Gladiator",
     avatar: codechefAvatar,
     statusBadge: "Contest Battler",
-    themeColor: "#d97706",
-    accentGlow: "rgba(217, 119, 6, 0.4)",
+    themeColor: "#06B6D4",
+    accentGlow: "rgba(6, 182, 212, 0.4)",
     ratingLabel: "RATING & STARS",
     fallbackRating: "Rated Account",
     metrics: [
@@ -76,8 +76,8 @@ export const codingPlatformsConfig = [
     roleTitle: "Grandmaster Strategist",
     avatar: codeforcesAvatar,
     statusBadge: "Rated Arena",
-    themeColor: "#3b82f6",
-    accentGlow: "rgba(59, 130, 246, 0.4)",
+    themeColor: "#8B5CF6",
+    accentGlow: "rgba(139, 92, 246, 0.4)",
     ratingLabel: "CURRENT RATING",
     fallbackRating: "Contest Registrant",
     metrics: [
@@ -99,7 +99,7 @@ export const battleboardData = [
     activityTier: "Active Codebase",
     ratingTier: "Public Repositories",
     status: "Verified",
-    color: "#e50914",
+    color: "#7C3AED",
   },
   {
     platform: "LeetCode",
@@ -119,7 +119,7 @@ export const battleboardData = [
     activityTier: "Rated Contests",
     ratingTier: "Active Battler",
     status: "Verified",
-    color: "#d97706",
+    color: "#06B6D4",
   },
   {
     platform: "Codeforces",
@@ -129,7 +129,7 @@ export const battleboardData = [
     activityTier: "Round Participant",
     ratingTier: "Rated Arena",
     status: "Verified",
-    color: "#3b82f6",
+    color: "#8B5CF6",
   },
 ];
 

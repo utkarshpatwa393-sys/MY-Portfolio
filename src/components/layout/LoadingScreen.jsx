@@ -1,27 +1,35 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Shield, Sparkles } from 'lucide-react';
 
 const BOOT_LOGS = [
-  "INITIALIZING UTKARSH OS v2.0...",
-  "CALIBRATING NEURAL ARCHITECTURE...",
-  "SYNCHRONIZING AKTU & MIRAI RECORDS...",
-  "ESTABLISHING SECURE ARENA CHANNELS...",
-  "LOADING BLOOD-RED CINEMATIC MATRIX...",
-  "SYSTEM ONLINE // WELCOME TO MY WORLD",
+  "INITIALIZING PORTFOLIO...",
+  "LOADING CORE MODULES...",
+  "PREPARING ENVIRONMENT...",
+  "WELCOME",
 ];
 
 export default function LoadingScreen({ onComplete }) {
   const [progress, setProgress] = useState(0);
   const [currentLogIdx, setCurrentLogIdx] = useState(0);
   const [isDone, setIsDone] = useState(false);
+  const animFrameRef = useRef(null);
 
   useEffect(() => {
-    const startTime = Date.now();
-    const duration = 1800; // 1.8s fast bootloader
+    // If navigating directly to a section hash (e.g. #contact) or already visited this session, skip instantly
+    const hasHash = typeof window !== 'undefined' && window.location.hash?.length > 1;
+    const alreadyVisited = typeof window !== 'undefined' && sessionStorage.getItem('utkarsh_os_initialized');
 
-    const timer = setInterval(() => {
-      const elapsed = Date.now() - startTime;
+    if (hasHash || alreadyVisited) {
+      setIsDone(true);
+      onComplete();
+      return;
+    }
+
+    const startTime = performance.now();
+    const duration = 400; // Ultra-snappy 400ms clean intro
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
       const pct = Math.min(100, Math.floor((elapsed / duration) * 100));
       setProgress(pct);
 
@@ -32,73 +40,77 @@ export default function LoadingScreen({ onComplete }) {
       setCurrentLogIdx(logIndex);
 
       if (pct >= 100) {
-        clearInterval(timer);
-        setTimeout(() => {
-          setIsDone(true);
-          setTimeout(onComplete, 400);
-        }, 250);
+        setIsDone(true);
+        sessionStorage.setItem('utkarsh_os_initialized', 'true');
+        setTimeout(onComplete, 80);
+      } else {
+        animFrameRef.current = requestAnimationFrame(tick);
       }
-    }, 25);
+    };
 
-    return () => clearInterval(timer);
+    animFrameRef.current = requestAnimationFrame(tick);
+
+    // Escape or click instantly skips
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        skipBoot();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [onComplete]);
+
+  const skipBoot = () => {
+    if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    setIsDone(true);
+    sessionStorage.setItem('utkarsh_os_initialized', 'true');
+    onComplete();
+  };
 
   return (
     <AnimatePresence>
       {!isDone && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[100000] flex flex-col items-center justify-center bg-[#030305] text-white px-6 overflow-hidden"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className="fixed inset-0 z-[100000] flex flex-col items-center justify-center bg-[#050505] text-white px-6 overflow-hidden select-none cursor-pointer"
+          onClick={skipBoot}
         >
-          {/* Background Radial Glow */}
-          <div className="absolute w-[500px] h-[500px] rounded-full bg-red-600/10 blur-[120px] pointer-events-none animate-pulse" />
-
-          {/* Central Monogram / Singularity */}
-          <div className="relative mb-8 flex items-center justify-center">
-            <div className="w-20 h-20 rounded-full border border-red-500/30 flex items-center justify-center bg-red-950/30 shadow-[0_0_30px_rgba(229,9,20,0.4)]">
-              <span className="font-cinzel text-2xl font-black text-white tracking-widest glow-text-red">
+          {/* Central Monogram */}
+          <div className="relative mb-6 flex items-center justify-center">
+            <div className="w-16 h-16 rounded-2xl border border-[#7C3AED]/70 flex items-center justify-center bg-[#111111] shadow-[0_0_24px_rgba(124,58,237,0.35)]">
+              <span className="font-space text-xl font-bold text-white tracking-wider">
                 UP
               </span>
             </div>
-            {/* Spinning Radar Ring */}
-            <div className="absolute inset-[-10px] rounded-full border border-dashed border-red-500/40 animate-spin" style={{ animationDuration: '8s' }} />
           </div>
 
-          {/* OS Title */}
-          <h1 className="font-cinzel text-xl md:text-2xl font-bold tracking-[0.3em] uppercase text-white mb-2 glow-text-subtle text-center">
-            UTKARSH PATWA
+          {/* Title */}
+          <h1 className="font-space text-lg md:text-xl font-bold tracking-tight text-white mb-1 text-center">
+            Utkarsh Patwa
           </h1>
-          <p className="font-mono text-xs text-red-500 tracking-widest uppercase mb-8">
-            CSE — AI/ML // DIGITAL REALM
+          <p className="font-mono text-xs text-[#06B6D4] tracking-wider mb-6 text-center">
+            B.Tech CSE (AI/ML)
           </p>
 
-          {/* Progress Bar Container */}
-          <div className="w-full max-w-md">
-            <div className="flex justify-between items-center text-xs font-mono text-slate-400 mb-2">
-              <span className="text-red-400 font-semibold">{BOOT_LOGS[currentLogIdx]}</span>
-              <span className="text-white font-bold">{progress}%</span>
-            </div>
-
-            <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden border border-red-900/50 p-[1px]">
-              <div
-                className="h-full bg-gradient-to-r from-red-700 via-red-500 to-white rounded-full transition-all duration-75 shadow-[0_0_12px_#ff1e27]"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
+          {/* Minimalist Progress Bar */}
+          <div className="w-56 h-1 bg-[#111111] rounded-full overflow-hidden border border-[#27272A] mb-3">
+            <div
+              className="h-full bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] rounded-full transition-all duration-75"
+              style={{ width: `${progress}%` }}
+            />
           </div>
 
-          {/* Skip Button for Instant Entrance */}
-          <button
-            onClick={() => {
-              setIsDone(true);
-              onComplete();
-            }}
-            className="mt-8 px-4 py-1.5 rounded text-xs font-mono tracking-widest text-slate-400 hover:text-white border border-slate-800 hover:border-red-500/60 transition-all uppercase"
-          >
-            [ SKIP BOOT SEQUENCE → ]
-          </button>
+          {/* Status Message */}
+          <div className="flex items-center justify-between w-56 font-mono text-[11px] text-zinc-400">
+            <span>{BOOT_LOGS[currentLogIdx]}</span>
+            <span className="text-[#8B5CF6] font-bold">{progress}%</span>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

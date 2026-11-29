@@ -4,104 +4,139 @@ import {
   GraduationCap,
   Award,
   Target,
-  ShieldAlert,
+  BookOpen,
   Cpu,
-  Flame,
-  ChevronRight,
   CheckCircle2,
 } from 'lucide-react';
 import SectionHeading from '../common/SectionHeading';
-import { academicData } from '../../data/academicData';
 
-const ICONS_MAP = {
-  'graduation-cap': GraduationCap,
-  'award': Award,
-  'target': Target,
-  'shield-alert': ShieldAlert,
-  'cpu': Cpu,
-  'flame': Flame,
-};
+const MILESTONES = [
+  {
+    year: '2023 - Present',
+    level: 'Undergraduate Degree',
+    title: 'B.Tech in Computer Science & Engineering (AI/ML)',
+    institution: 'Mirai School of Technology & Dr. A.P.J. Abdul Kalam Technical University (AKTU)',
+    metric: 'Current SGPA: 8.0 (Mirai) / 7.5 (AKTU)',
+    description: 'Pursuing foundational computer science, object-oriented design, advanced data structures, and machine learning specializations.',
+    highlights: ['DSA with C++', 'Full-Stack Web Engineering', 'Machine Learning Foundations'],
+    icon: Cpu,
+  },
+  {
+    year: '2023',
+    level: 'National Competitive Exam',
+    title: 'Joint Entrance Examination (JEE Main)',
+    institution: 'National Testing Agency (NTA)',
+    metric: '90.0% Percentile',
+    description: 'Qualified premier national engineering competitive examination testing advanced Physics, Chemistry, and Mathematics.',
+    highlights: ['Qualified for Advanced', 'Top 10% nationally in PCM rigor'],
+    icon: Target,
+  },
+  {
+    year: '2022 - 2023',
+    level: 'Senior Secondary Education',
+    title: 'Class 12th Board Examination (CBSE)',
+    institution: 'Senior Secondary School, Delhi',
+    metric: '89.2% Aggregate',
+    description: 'Specialized in Physics, Chemistry, and Mathematics stream with high academic distinction.',
+    highlights: ['Distinction in Mathematics', 'Physics & Chemistry Core Honors'],
+    icon: Award,
+  },
+  {
+    year: '2020 - 2021',
+    level: 'Secondary Education',
+    title: 'Class 10th Board Examination (CBSE)',
+    institution: 'Secondary School, Delhi',
+    metric: '87.4% Aggregate',
+    description: 'Built solid foundational roots across science, mathematics, and analytical reasoning.',
+    highlights: ['Academic Excellence Award', 'High Distinction in Science'],
+    icon: GraduationCap,
+  },
+];
 
-export default function JourneyTimeline({ soundEffects }) {
+export default function JourneyTimeline() {
   return (
     <section id="chronicles" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       <SectionHeading
-        tag="THE CHRONICLES"
-        number="03"
-        title="ASCENT TIMELINE"
-        subtitle="The chronological pathway from foundational school academics to engineering crucible and modern AI exploration."
+        tag="ACADEMIC JOURNEY"
+        number="02"
+        title="Education & Milestones"
+        subtitle="A chronological progression from foundational secondary education to competitive engineering and AI studies."
       />
 
-      <div className="relative mt-12">
-        {/* Central Glowing Crimson Timeline Bar */}
-        <div className="absolute top-0 bottom-0 left-4 sm:left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-red-900 via-red-500 to-red-950 shadow-[0_0_12px_rgba(229,9,20,0.5)]" />
+      <div className="relative mt-14">
+        {/* Sleek Gradient Vertical Line */}
+        <div className="absolute top-0 bottom-0 left-4 sm:left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#7C3AED] via-[#06B6D4] to-[#7C3AED]/30" />
 
         <div className="space-y-12">
-          {academicData.timelineEvents.map((event, idx) => {
-            const IconComponent = ICONS_MAP[event.icon] || GraduationCap;
+          {MILESTONES.map((milestone, idx) => {
+            const IconComp = milestone.icon;
             const isEven = idx % 2 === 0;
 
             return (
               <motion.div
-                key={event.id}
-                initial={{ opacity: 0, y: 30 }}
+                key={idx}
+                initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className={`relative flex flex-col sm:flex-row items-start ${
                   isEven ? 'sm:flex-row-reverse' : ''
                 } gap-6 sm:gap-0`}
               >
-                {/* Center Glowing Rune Marker */}
-                <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#0d070f] border-2 border-red-500 flex items-center justify-center shadow-[0_0_18px_#ff1e27] z-20">
-                  <IconComponent className="w-4 h-4 text-red-400" />
+                {/* Center Node Marker */}
+                <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#050505] border-2 border-[#7C3AED] flex items-center justify-center shadow-[0_0_15px_rgba(124,58,237,0.5)] z-20">
+                  <IconComp className="w-4 h-4 text-[#06B6D4]" />
                 </div>
 
-                {/* Milestone Content Card */}
+                {/* Milestone Card */}
                 <div
                   className={`pl-12 sm:pl-0 sm:w-1/2 ${
                     isEven ? 'sm:pl-10' : 'sm:pr-10 sm:text-right'
                   }`}
                 >
-                  <div className="p-6 rounded-xl bg-[#0a070e]/90 border border-red-950/70 hover:border-red-500/50 transition-all duration-300 shadow-[0_0_20px_rgba(0,0,0,0.5)] group">
+                  <div className="p-6 rounded-2xl bg-[#111111] border border-[#27272A] hover:border-[#7C3AED]/60 transition-all duration-300 shadow-xl group text-left">
                     
-                    {/* Header tags */}
-                    <div
-                      className={`flex items-center gap-2 mb-2 font-mono text-xs ${
-                        isEven ? 'justify-start' : 'sm:justify-end'
-                      }`}
-                    >
-                      <span className="text-red-500 font-bold">{event.stage}</span>
-                      <span className="text-slate-600">•</span>
-                      <span className="text-slate-400 uppercase">{event.category}</span>
+                    {/* Header info */}
+                    <div className="flex items-center justify-between gap-2 mb-2 font-mono text-xs">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#7C3AED]/20 text-[#8B5CF6] font-semibold border border-[#7C3AED]/40">
+                        {milestone.year}
+                      </span>
+                      <span className="text-[#06B6D4] text-[11px] font-medium">
+                        {milestone.level}
+                      </span>
                     </div>
 
-                    {/* Main Title */}
-                    <h3 className="font-cinzel text-lg sm:text-xl font-bold text-white group-hover:text-red-300 transition-colors">
-                      {event.title}
+                    {/* Title & Institution */}
+                    <h3 className="font-space text-lg sm:text-xl font-bold text-white group-hover:text-[#8B5CF6] transition-colors mt-2">
+                      {milestone.title}
                     </h3>
-                    <p className="text-xs font-mono text-red-400/90 mb-3">
-                      {event.subtitle}
+                    <p className="font-mono text-xs text-[#A1A1AA] mt-1 mb-3">
+                      {milestone.institution}
                     </p>
 
-                    {/* Score Badge */}
-                    <div
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded bg-red-950/60 border border-red-500/30 text-xs font-mono font-bold text-white mb-3 shadow-[0_0_10px_rgba(229,9,20,0.2)]`}
-                    >
-                      <span className="text-red-400">BENCHMARK:</span>
-                      <span>{event.score}</span>
+                    {/* Metric Badge */}
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#0A0A0A] border border-[#27272A] text-xs font-mono font-bold text-white mb-3">
+                      <span className="text-[#06B6D4]">Score:</span>
+                      <span className="text-[#8B5CF6]">{milestone.metric}</span>
                     </div>
 
                     {/* Description */}
-                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-light">
-                      {event.description}
+                    <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-light mb-4">
+                      {milestone.description}
                     </p>
 
-                    {/* Highlight Pill */}
-                    <div className="mt-4 pt-3 border-t border-slate-800/80 text-[11px] font-mono text-slate-300 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
-                      <span className="truncate">{event.highlight}</span>
+                    {/* Highlights */}
+                    <div className="pt-3 border-t border-[#27272A] flex flex-wrap gap-1.5">
+                      {milestone.highlights.map((h, i) => (
+                        <span
+                          key={i}
+                          className="px-2 py-0.5 rounded-md bg-[#0A0A0A] border border-[#27272A] text-[11px] font-mono text-zinc-300"
+                        >
+                          {h}
+                        </span>
+                      ))}
                     </div>
+
                   </div>
                 </div>
               </motion.div>

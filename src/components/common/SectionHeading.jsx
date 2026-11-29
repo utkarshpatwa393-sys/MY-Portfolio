@@ -5,50 +5,48 @@ export default function SectionHeading({
   tag = "SECTION",
   title = "HEADING",
   subtitle = "",
-  align = "center", // "center" | "left"
+  align = "center",
   number = "01",
 }) {
   const isCenter = align === "center";
 
   return (
     <div className={`mb-12 md:mb-16 ${isCenter ? 'text-center mx-auto' : 'text-left'} max-w-3xl`}>
-      {/* HUD Pill Badge */}
+      {/* Category Pill Tag */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className={`inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-red-950/40 border border-red-500/30 text-red-400 text-xs font-mono tracking-widest uppercase mb-3 ${
+        transition={{ duration: 0.4 }}
+        className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#111111] border border-[#27272A] text-[#06B6D4] text-xs font-mono tracking-widest uppercase mb-4 ${
           isCenter ? 'justify-center' : ''
         }`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
-        <span>SYS.SEC // {number} — {tag}</span>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]" />
+        <span>{number} · {tag}</span>
       </motion.div>
 
-      {/* Main Title with Cinematic Typography */}
+      {/* Main Title with Clean Modern Typography */}
       <motion.h2
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="text-3xl md:text-5xl font-cinzel font-black tracking-wider text-white uppercase glow-text-subtle"
+        transition={{ duration: 0.5, delay: 0.08 }}
+        className="text-3xl sm:text-4xl md:text-5xl font-space font-bold tracking-tight text-white"
       >
         {title}
       </motion.h2>
 
-      {/* Animated Red Line with Rune Diamond */}
+      {/* Subtle Purple to Cyan Gradient Line */}
       <motion.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className={`flex items-center gap-2 my-4 ${isCenter ? 'justify-center' : 'justify-start'}`}
-      >
-        <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-red-600" />
-        <div className="w-2 h-2 rotate-45 bg-red-500 shadow-[0_0_8px_#ff1e27]" />
-        <div className="h-[1px] w-24 bg-gradient-to-r from-red-600 to-transparent" />
-      </motion.div>
+        transition={{ duration: 0.6, delay: 0.15 }}
+        className={`h-[2px] w-16 bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] my-3.5 ${
+          isCenter ? 'mx-auto' : ''
+        }`}
+      />
 
       {/* Subtitle */}
       {subtitle && (
@@ -56,8 +54,8 @@ export default function SectionHeading({
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-slate-400 text-sm md:text-base font-sans font-light leading-relaxed max-w-2xl mx-auto"
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-[#A1A1AA] text-sm md:text-base font-sans font-light leading-relaxed max-w-2xl mx-auto"
         >
           {subtitle}
         </motion.p>

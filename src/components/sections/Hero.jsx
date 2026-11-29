@@ -1,225 +1,301 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  Flame,
+  MapPin,
+  ExternalLink,
+  Code2,
   Terminal,
-  Shield,
-  Sparkles,
-  ChevronDown,
-  Activity,
   Cpu,
   GraduationCap,
+  FileDown,
 } from 'lucide-react';
-import { profileData } from '../../data/profile';
+import { GithubIcon } from '../common/BrandIcons';
+import HeroScene from '../3d/HeroScene';
+
+const ROLES_TO_CYCLE = [
+  'C++ & Algorithmic Problem Solving',
+  'Modern Full-Stack Web Development',
+  'Applied Machine Learning & AI',
+  'Clean Software Architecture',
+];
+
+const CODE_TABS = [
+  {
+    id: 'ts',
+    name: 'developer.ts',
+    lang: 'TypeScript',
+    lines: [
+      { text: 'const developer = {', color: 'text-purple-400' },
+      { text: '  name: "Utkarsh Patwa",', color: 'text-zinc-200' },
+      { text: '  status: "B.Tech CSE (AI/ML) · Year 2",', color: 'text-cyan-300' },
+      { text: '  institution: "Mirai School of Technology & AKTU",', color: 'text-emerald-400' },
+      { text: '  coreStack: ["C++20", "React", "Node.js", "Python"],', color: 'text-purple-300' },
+      { text: '  problemSolving: "250+ DSA Problems Solved",', color: 'text-amber-300' },
+      { text: '  openFor: "Summer 2025 / 2026 Internships",', color: 'text-cyan-400' },
+      { text: '};', color: 'text-purple-400' },
+    ],
+  },
+  {
+    id: 'cpp',
+    name: 'algorithms.cpp',
+    lang: 'C++',
+    lines: [
+      { text: '#include <bits/stdc++.h>', color: 'text-purple-400' },
+      { text: 'using namespace std;', color: 'text-purple-400' },
+      { text: '', color: '' },
+      { text: '// Core Focus: Performance, Graph Theory, DP', color: 'text-zinc-500' },
+      { text: 'void solve() {', color: 'text-cyan-300' },
+      { text: '  auto system = init_clean_architecture();', color: 'text-zinc-200' },
+      { text: '  optimize_runtime(time_complexity::O_N);', color: 'text-emerald-400' },
+      { text: '}', color: 'text-cyan-300' },
+    ],
+  },
+  {
+    id: 'py',
+    name: 'pipeline.py',
+    lang: 'Python',
+    lines: [
+      { text: 'import torch', color: 'text-purple-400' },
+      { text: 'from sklearn.metrics import accuracy_score', color: 'text-purple-400' },
+      { text: '', color: '' },
+      { text: 'class ModelPipeline:', color: 'text-cyan-300' },
+      { text: '    def __init__(self, dataset):', color: 'text-zinc-200' },
+      { text: '        self.weights = torch.load("checkpoint.pt")', color: 'text-emerald-400' },
+      { text: '        self.accuracy = 0.942', color: 'text-amber-300' },
+    ],
+  },
+];
+
+const STATS_RIBBON = [
+  { value: '90.0%ile', label: 'JEE Main Qualified', sub: 'National Testing Agency' },
+  { value: '8.0 SGPA', label: 'Semester 2', sub: 'Mirai School of Technology' },
+  { value: '250+', label: 'DSA Problems', sub: 'LeetCode & Platforms' },
+  { value: '89.2%', label: 'Class 12 Boards', sub: 'PCM Distinction' },
+];
 
 export default function Hero({ soundEffects }) {
-  const scrollToSection = (id) => {
-    if (soundEffects?.playClick) soundEffects.playClick(580);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const [roleText, setRoleText] = useState('');
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [activeTab, setActiveTab] = useState('ts');
+
+  // Smooth typing effect
+  useEffect(() => {
+    const current = ROLES_TO_CYCLE[roleIdx];
+    let timer;
+
+    if (!isDeleting) {
+      if (roleText.length < current.length) {
+        timer = setTimeout(() => {
+          setRoleText(current.slice(0, roleText.length + 1));
+        }, 65);
+      } else {
+        timer = setTimeout(() => setIsDeleting(true), 2400);
+      }
+    } else {
+      if (roleText.length > 0) {
+        timer = setTimeout(() => {
+          setRoleText(current.slice(0, roleText.length - 1));
+        }, 30);
+      } else {
+        timer = setTimeout(() => {
+          setIsDeleting(false);
+          setRoleIdx((prev) => (prev + 1) % ROLES_TO_CYCLE.length);
+        }, 350);
+      }
     }
+
+    return () => clearTimeout(timer);
+  }, [roleText, isDeleting, roleIdx]);
+
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 pt-24 pb-16 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
     >
-      {/* Central Heartbeat Singularity Glow */}
-      <motion.div
-        initial={{ scale: 0.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.6, ease: 'easeOut' }}
-        className="absolute w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-red-600/20 via-red-950/30 to-transparent blur-[140px] pointer-events-none animate-blood-pulse"
-      />
+      {/* Background Soft Lighting Gradients */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-[#7C3AED]/15 via-[#06B6D4]/10 to-transparent blur-[140px] pointer-events-none -z-10" />
 
-      {/* Heartbeat Rune Point */}
-      <motion.div
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: [1, 1.25, 1], opacity: [0.7, 1, 0.7] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-        className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-500/40 text-red-400 text-xs font-mono tracking-widest uppercase shadow-[0_0_20px_rgba(229,9,20,0.4)]"
-      >
-        <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
-        <span>SYS.ONLINE // NEURAL LINK ESTABLISHED</span>
-      </motion.div>
-
-      {/* Main Name Heading with Blood-Red Stacked Cinematic Typography */}
-      <div className="relative mb-6 select-none">
-        
-        {/* First Line: UTKARSH */}
-        <motion.div
-          initial={{ opacity: 0, y: 25, letterSpacing: "0.4em" }}
-          animate={{ opacity: 1, y: 0, letterSpacing: "0.2em" }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative inline-block"
-        >
-          <h2 className="font-cinzel text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[0.2em] text-slate-100 uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
-            UTKARSH
-          </h2>
-        </motion.div>
-
-        {/* Second Line: PATWA (Visually larger, stronger, blood-red glowing centerpiece with light sweep) */}
-        <motion.div
-          initial={{ opacity: 0, y: 35, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-[-4px] sm:mt-[-10px] md:mt-[-16px]"
-        >
-          {/* Mirrored red aura background layer */}
-          <div
-            className="absolute inset-0 font-cinzel text-5xl sm:text-8xl md:text-9xl lg:text-[11rem] font-black tracking-tight text-red-600/30 blur-xl pointer-events-none uppercase -z-10"
-            aria-hidden="true"
-          >
-            PATWA
-          </div>
-
-          <h1 className="relative font-cinzel text-5xl sm:text-8xl md:text-9xl lg:text-[11rem] font-black tracking-tight uppercase leading-none bg-gradient-to-b from-white via-red-100 to-red-600 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(229,9,20,0.8)] glow-text-red">
-            PATWA
-          </h1>
-
-          {/* Animated Light Sweep Effect Bar */}
-          <motion.div
-            initial={{ left: "-100%" }}
-            animate={{ left: "200%" }}
-            transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut", repeatDelay: 2.5 }}
-            className="absolute top-0 bottom-0 w-32 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-25deg] pointer-events-none"
-          />
-        </motion.div>
-
-        {/* Subtle Blood-Red Horizon Line */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.7 }}
-          className="h-[1.5px] w-48 sm:w-80 mx-auto mt-3 bg-gradient-to-r from-transparent via-red-500 to-transparent shadow-[0_0_12px_#ff1e27]"
-        />
+      {/* 3D Cybernetic Core & Quantum Orbital Centerpiece */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-5 flex items-center justify-center opacity-85">
+        <HeroScene className="w-full h-full max-w-[1100px] max-h-[850px]" />
       </div>
 
-      {/* Subtitle / Role */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base md:text-lg font-mono text-slate-300 mb-6 max-w-3xl"
-      >
-        <span className="text-red-400 font-bold">B.Tech CSE — AI/ML</span>
-        <span className="text-slate-600">•</span>
-        <span className="text-slate-200">Full-Stack Developer</span>
-        <span className="text-slate-600">•</span>
-        <span className="text-red-300">Problem Solver</span>
-        <span className="text-slate-600">•</span>
-        <span className="text-slate-300">Builder</span>
-      </motion.div>
-
-      {/* Powerful Dynamic Developer Tagline */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.7 }}
-        className="relative inline-block mb-10 px-6 py-2 rounded-lg bg-black/40 border border-red-950/80 backdrop-blur-sm"
-      >
-        <p className="font-space text-lg sm:text-xl md:text-2xl font-semibold tracking-wider text-red-500 uppercase glow-text-subtle">
-          "{profileData.tagline}"
-        </p>
-        <p className="text-xs text-slate-400 font-sans mt-1">
-          {profileData.subTagline}
-        </p>
-      </motion.div>
-
-      {/* Interactive CTA Buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.9 }}
-        className="flex flex-wrap items-center justify-center gap-4 mb-16"
-      >
-        {/* Primary Blood Red Button */}
-        <button
-          onClick={() => scrollToSection('arena')}
-          onMouseEnter={() => soundEffects?.playHover && soundEffects.playHover()}
-          className="relative group px-7 py-3.5 rounded bg-gradient-to-r from-red-700 via-red-600 to-red-800 text-white font-cinzel font-bold text-sm tracking-widest uppercase transition-all duration-300 shadow-[0_0_25px_rgba(229,9,20,0.6)] hover:shadow-[0_0_40px_rgba(255,30,39,0.9)] hover:scale-105 active:scale-95 overflow-hidden"
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        {/* Left Column: Headline, Bio & CTAs (7 Cols) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-7 space-y-7 text-left"
         >
-          <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-          <span className="relative z-10 flex items-center gap-2">
-            ENTER THE ARENA
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </span>
-        </button>
+          {/* Status Badge */}
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#27272A] text-xs font-mono text-slate-300 shadow-md">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[#06B6D4]">2nd Year B.Tech CSE (AI/ML)</span>
+            <span className="text-zinc-600">•</span>
+            <span className="text-zinc-400 flex items-center gap-1">
+              <MapPin className="w-3 h-3 text-[#7C3AED]" /> Delhi, India
+            </span>
+          </div>
 
-        {/* Secondary HUD Button */}
-        <button
-          onClick={() => scrollToSection('chronicles')}
-          onMouseEnter={() => soundEffects?.playHover && soundEffects.playHover()}
-          className="px-6 py-3.5 rounded bg-black/60 hover:bg-red-950/40 border border-red-900/60 hover:border-red-500 text-slate-300 hover:text-white font-mono text-xs tracking-widest uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(229,9,20,0.35)]"
+          {/* Large Punchy Headline */}
+          <div className="space-y-3">
+            <h1 className="font-space text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.12]">
+              Building Scalable Systems & Modern Web Applications.
+            </h1>
+
+            {/* Dynamic Typewriter Role */}
+            <div className="min-h-[32px] flex items-center font-mono text-base sm:text-lg md:text-xl text-[#8B5CF6] font-semibold">
+              <span className="text-[#06B6D4] mr-2.5">&gt;</span>
+              <span>{roleText}</span>
+              <span className="w-2 h-5 ml-1 bg-[#06B6D4] animate-pulse inline-block" />
+            </div>
+          </div>
+
+          {/* Subtitle Bio */}
+          <p className="font-sans text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-2xl font-light">
+            I am <strong className="text-white font-medium">Utkarsh Patwa</strong>, a Computer Science student at{' '}
+            <span className="text-zinc-200">Mirai School of Technology & AKTU</span>. I combine rigorous algorithmic problem-solving in C++ with modern full-stack web engineering in React and Node.js to craft high-performance digital experiences.
+          </p>
+
+          {/* Action CTAs */}
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <button
+              onClick={() => scrollTo('projects')}
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white font-space font-semibold text-sm tracking-wide transition-all duration-200 shadow-[0_0_20px_rgba(124,58,237,0.4)] hover:shadow-[0_0_30px_rgba(124,58,237,0.6)] flex items-center gap-2"
+            >
+              <span>Explore Projects</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <button
+              onClick={() => scrollTo('contact')}
+              className="px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#161616] border border-[#27272A] hover:border-[#7C3AED]/70 text-slate-200 hover:text-white font-space font-medium text-sm transition-all duration-200 shadow-md"
+            >
+              Get In Touch
+            </button>
+
+            <a
+              href="/Utkarsh_Patwa_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Utkarsh_Patwa_Resume.pdf"
+              className="px-5 py-3 rounded-xl bg-[#111116] hover:bg-[#181822] border border-[#27272A] hover:border-[#00F5A0]/80 text-[#00F5A0] hover:text-white font-space font-medium text-sm transition-all duration-200 shadow-md flex items-center gap-2 group"
+              title="Download Utkarsh Patwa's Official Resume"
+            >
+              <FileDown className="w-4 h-4 text-[#00F5A0] group-hover:translate-y-0.5 transition-transform" />
+              <span>Resume</span>
+            </a>
+
+            <a
+              href="https://github.com/utkarshpatwa393-sys"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl bg-[#111111] hover:bg-[#161616] border border-[#27272A] hover:border-[#8B5CF6] text-zinc-400 hover:text-white transition-all duration-200 shadow-md"
+              aria-label="View Utkarsh's GitHub Profile"
+              title="GitHub Profile"
+            >
+              <GithubIcon className="w-5 h-5" />
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Right Column: Sleek Modern Code Showcase (5 Cols) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="lg:col-span-5"
         >
-          EXPLORE CHRONICLES
-        </button>
+          <div className="rounded-2xl bg-[#0F0F12] border border-[#27272A] shadow-2xl overflow-hidden">
+            
+            {/* Editor Window Bar */}
+            <div className="flex items-center justify-between px-4 py-3 bg-[#09090B] border-b border-[#27272A] select-none">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-[#EF4444]/80" />
+                <span className="w-3 h-3 rounded-full bg-[#F59E0B]/80" />
+                <span className="w-3 h-3 rounded-full bg-[#10B981]/80" />
+              </div>
 
-        {/* Tertiary Transmission Button */}
-        <button
-          onClick={() => scrollToSection('contact')}
-          onMouseEnter={() => soundEffects?.playHover && soundEffects.playHover()}
-          className="px-6 py-3.5 rounded bg-black/40 hover:bg-black/80 border border-slate-800 hover:border-slate-600 text-slate-400 hover:text-white font-mono text-xs tracking-widest uppercase transition-all duration-300"
-        >
-          TRANSMIT MESSAGE
-        </button>
-      </motion.div>
+              {/* Code Tabs */}
+              <div className="flex items-center gap-1 bg-[#16161A] p-0.5 rounded-lg border border-[#27272A]">
+                {CODE_TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-2.5 py-1 rounded text-[11px] font-mono transition-all ${
+                      activeTab === tab.id
+                        ? 'bg-[#27272A] text-white font-semibold'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    {tab.name}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-      {/* Quick HUD Metrics Strip */}
+            {/* Code Body */}
+            <div className="p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto min-h-[220px]">
+              {CODE_TABS.find((t) => t.id === activeTab)?.lines.map((line, idx) => (
+                <div key={idx} className="flex items-start gap-4">
+                  <span className="text-zinc-600 select-none w-4 text-right flex-shrink-0 text-[11px]">
+                    {idx + 1}
+                  </span>
+                  <span className={`${line.color} whitespace-pre`}>
+                    {line.text}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom Status Strip */}
+            <div className="px-4 py-2.5 bg-[#09090B] border-t border-[#27272A] flex items-center justify-between font-mono text-[11px] text-zinc-400">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="text-zinc-300">Ready to collaborate</span>
+              </div>
+              <span className="text-[#8B5CF6]">UTF-8 • zsh</span>
+            </div>
+
+          </div>
+        </motion.div>
+
+      </div>
+
+      {/* At-a-glance Metrics Ribbon */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 1.1 }}
-        className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-3 text-left"
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 pt-8 border-t border-[#27272A]/80"
       >
-        <div className="p-3.5 rounded bg-[#0b080e]/80 border border-red-950/60 hover:border-red-500/40 transition-colors">
-          <div className="flex items-center gap-2 text-red-500 text-xs font-mono mb-1">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>MIRAI TRACK</span>
+        {STATS_RIBBON.map((stat, idx) => (
+          <div
+            key={idx}
+            className="p-4 rounded-xl bg-[#111111]/70 border border-[#27272A] hover:border-[#7C3AED]/40 transition-colors shadow-sm"
+          >
+            <div className="font-space text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              {stat.value}
+            </div>
+            <div className="font-mono text-xs text-[#06B6D4] font-medium mt-1">
+              {stat.label}
+            </div>
+            <div className="text-[11px] text-[#A1A1AA] mt-0.5 font-light">
+              {stat.sub}
+            </div>
           </div>
-          <p className="text-xl font-mono font-bold text-white">8.0 SGPA</p>
-          <p className="text-[10px] text-slate-400 font-mono">Sem 2 Peak Performance</p>
-        </div>
-
-        <div className="p-3.5 rounded bg-[#0b080e]/80 border border-red-950/60 hover:border-red-500/40 transition-colors">
-          <div className="flex items-center gap-2 text-red-500 text-xs font-mono mb-1">
-            <Activity className="w-3.5 h-3.5" />
-            <span>JEE MAIN</span>
-          </div>
-          <p className="text-xl font-mono font-bold text-white">90.0 %</p>
-          <p className="text-[10px] text-slate-400 font-mono">National Benchmark</p>
-        </div>
-
-        <div className="p-3.5 rounded bg-[#0b080e]/80 border border-red-950/60 hover:border-red-500/40 transition-colors">
-          <div className="flex items-center gap-2 text-red-500 text-xs font-mono mb-1">
-            <Cpu className="w-3.5 h-3.5" />
-            <span>LEVEL</span>
-          </div>
-          <p className="text-xl font-mono font-bold text-white">DEVELOPER</p>
-          <p className="text-[10px] text-slate-400 font-mono">Level 02 // 2nd Year</p>
-        </div>
-
-        <div className="p-3.5 rounded bg-[#0b080e]/80 border border-red-950/60 hover:border-red-500/40 transition-colors">
-          <div className="flex items-center gap-2 text-red-500 text-xs font-mono mb-1">
-            <Flame className="w-3.5 h-3.5" />
-            <span>MISSION</span>
-          </div>
-          <p className="text-xl font-mono font-bold text-white">ACTIVE</p>
-          <p className="text-[10px] text-slate-400 font-mono">Building • Learning</p>
-        </div>
+        ))}
       </motion.div>
 
-      {/* Scroll Down Indicator */}
-      <button
-        onClick={() => scrollToSection('about')}
-        className="mt-12 text-slate-500 hover:text-red-400 transition-colors animate-bounce p-2"
-        aria-label="Scroll to About section"
-      >
-        <ChevronDown className="w-5 h-5" />
-      </button>
     </section>
   );
 }
