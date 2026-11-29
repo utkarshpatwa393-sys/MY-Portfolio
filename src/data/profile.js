@@ -6,8 +6,8 @@ export const profileData = {
   photo: utkarshPhoto,
   role: "CSE — AI/ML Student",
 
-  website: "https://utkarshpatwa.online",
-  domain: "utkarshpatwa.online",
+  website: "https://utkarshpatwa.live",
+  domain: "utkarshpatwa.live",
   currentStatus: "2nd Year B.Tech CSE (AI/ML) Student",
   college: "Mirai School of Technology",
   degree: "B.Tech Computer Science & Engineering — Artificial Intelligence & Machine Learning",

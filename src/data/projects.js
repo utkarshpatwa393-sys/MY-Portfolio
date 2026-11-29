@@ -51,7 +51,7 @@ export const projectsData = [
       "Mobile-first responsive architecture with smooth spring transitions",
     ],
     githubUrl: "https://github.com/utkarshpatwa393-sys",
-    liveUrl: "https://utkarshpatwa.online",
+    liveUrl: "https://utkarshpatwa.live",
     date: "2026",
     role: "Full-Stack Engineer",
   },
