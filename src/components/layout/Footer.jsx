@@ -115,9 +115,18 @@ export default function Footer({ soundEffects }) {
         {/* Bottom copyright line */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 font-mono gap-4">
           <p>© {CURRENT_YEAR} Utkarsh Patwa. All rights reserved.</p>
-          <p className="flex items-center gap-1.5">
-            <span>Built for high performance & clean code</span>
-          </p>
+          <a
+            href="https://utkarshpatwa.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111116] border border-[#27272A] hover:border-[#06B6D4] text-zinc-400 hover:text-white transition-all duration-200 shadow-sm"
+            title="Official Domain of Utkarsh Patwa"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[#06B6D4] font-semibold">utkarshpatwa.online</span>
+            <span className="text-zinc-600">|</span>
+            <span className="text-emerald-400 text-[10px] font-bold">DOMAIN ONLINE</span>
+          </a>
         </div>
       </div>
     </footer>
