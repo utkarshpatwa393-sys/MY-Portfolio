@@ -1,5 +1,5 @@
 # UTKARSH PATWA // DIGITAL REALM & COMMAND CENTER
-### Official Domain: [utkarshpatwa.online](https://utkarshpatwa.online)
+### Official Domain: [utkarshpatwa.live](https://utkarshpatwa.live)
 
 An ultra-premium, dark cinematic interactive developer portfolio, game HUD, and war-room built with **React 19**, **Vite**, **Tailwind CSS**, **Framer Motion**, **Recharts**, and **Web Audio API**.
 
