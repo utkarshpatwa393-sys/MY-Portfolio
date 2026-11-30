@@ -31,12 +31,12 @@ const ACADEMIC_CARDS = [
     pct: 100,
   },
   {
-    tag: 'JEE MAIN (2023)',
-    score: '90.0%ile',
-    desc: 'National Testing Agency competitive engineering qualification in PCM.',
+    tag: 'PRODUCTION SYSTEMS',
+    score: '5+ Shipped',
+    desc: 'Full-stack architectures, real-time video buffers (RAAHI), and RAG neural query engines.',
     icon: TrendingUp,
     color: '#06B6D4',
-    pct: 90.0,
+    pct: 92.0,
   },
   {
     tag: 'BIG TECH OPEN SOURCE',

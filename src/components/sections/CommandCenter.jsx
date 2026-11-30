@@ -77,7 +77,7 @@ export default function CommandCenter({ soundEffects }) {
           "EDUCATION & BENCHMARKS:",
           "  • Degree: B.Tech CSE (AI/ML) Undergrad",
           `  • Institution: ${profileData.college} & AKTU (2023 - 2027)`,
-          "  • National Exam: JEE Main (90.0%ile - Top 10% All-India)",
+          "  • Production Systems: 5+ Deployed Apps (RAAHI, E-Commerce, RAG Engine)",
           "  • Open Source: 17 Merged PRs in Meta, Apple, Adobe, AWS, NVIDIA, Google",
           "  • Focus: Machine Learning, Distributed Systems & Modern Web Architecture"
         );
@@ -158,8 +158,8 @@ export default function CommandCenter({ soundEffects }) {
                 <span className="text-sm font-bold text-[#06B6D4]">CSE (AI/ML)</span>
               </div>
               <div className="p-3 rounded-xl bg-[#0A0A0A] border border-[#27272A]">
-                <span className="text-[10px] text-[#A1A1AA] block">JEE MAIN</span>
-                <span className="text-xl font-bold text-white">90%ile</span>
+                <span className="text-[10px] text-[#A1A1AA] block">DSA PROBLEMS</span>
+                <span className="text-xl font-bold text-white">250+</span>
               </div>
             </div>
           </CardTilt>

@@ -70,7 +70,7 @@ const CODE_TABS = [
 const STATS_RIBBON = [
   { value: '17', label: 'Big Tech Merged PRs', sub: 'Meta, Apple, Adobe, AWS, NVIDIA' },
   { value: '250+', label: 'DSA Problems Solved', sub: 'LeetCode & Competitive Platforms' },
-  { value: '90.0%ile', label: 'JEE Main Qualified', sub: 'Top 10% All-India Rank' },
+  { value: '5+', label: 'Production Platforms', sub: 'Full-Stack & Intelligent Systems' },
   { value: 'Undergrad', label: 'B.Tech CSE (AI/ML)', sub: 'Mirai School of Technology' },
 ];
 
