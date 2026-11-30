@@ -68,10 +68,10 @@ const CODE_TABS = [
 ];
 
 const STATS_RIBBON = [
-  { value: '90.0%ile', label: 'JEE Main Qualified', sub: 'National Testing Agency' },
-  { value: '8.0 SGPA', label: 'Semester 2', sub: 'Mirai School of Technology' },
-  { value: '250+', label: 'DSA Problems', sub: 'LeetCode & Platforms' },
-  { value: '89.2%', label: 'Class 12 Boards', sub: 'PCM Distinction' },
+  { value: '17', label: 'Big Tech Merged PRs', sub: 'Meta, Apple, Adobe, AWS, NVIDIA' },
+  { value: '250+', label: 'DSA Problems Solved', sub: 'LeetCode & Competitive Platforms' },
+  { value: '90.0%ile', label: 'JEE Main Qualified', sub: 'Top 10% All-India Rank' },
+  { value: 'Undergrad', label: 'B.Tech CSE (AI/ML)', sub: 'Mirai School of Technology' },
 ];
 
 export default function Hero({ soundEffects }) {
@@ -139,7 +139,7 @@ export default function Hero({ soundEffects }) {
           {/* Status Badge */}
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#27272A] text-xs font-mono text-slate-300 shadow-md">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[#06B6D4]">2nd Year B.Tech CSE (AI/ML)</span>
+            <span className="text-[#06B6D4]">B.Tech CSE (AI/ML) Undergrad</span>
             <span className="text-zinc-600">•</span>
             <span className="text-zinc-400 flex items-center gap-1">
               <MapPin className="w-3 h-3 text-[#7C3AED]" /> Delhi, India

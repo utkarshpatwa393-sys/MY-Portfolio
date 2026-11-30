@@ -75,7 +75,7 @@ export default function App() {
         {/* Section 03: The Chronicles Timeline */}
         <JourneyTimeline soundEffects={soundEffects} />
 
-        {/* Section 04: Academic Dashboard & SGPA Graphs */}
+        {/* Section 04: Foundational Competencies & Technical Rigor */}
         <AcademicDashboard soundEffects={soundEffects} />
 
         {/* Section 05: Tech Arsenal & Interactive Skills */}

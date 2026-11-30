@@ -110,8 +110,8 @@ export default function AboutProfile() {
                 <span className="text-white font-medium">AKTU</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#A1A1AA]">CURRENT YEAR</span>
-                <span className="text-[#8B5CF6] font-bold">2nd Year (2023 - 2027)</span>
+                <span className="text-[#A1A1AA]">DEGREE STATUS</span>
+                <span className="text-[#8B5CF6] font-bold">Undergrad (2023 - 2027)</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-[#A1A1AA]">SPECIALIZATION</span>

@@ -41,7 +41,7 @@ export default function CommandCenter({ soundEffects }) {
           "  whoami      - Display developer summary and education",
           "  skills      - List core programming languages and frameworks",
           "  projects    - List active projects and implementations",
-          "  academics   - Show 10th, 12th, JEE Main & SGPA metrics",
+          "  education   - Display degree, undergrad status & competitive benchmarks",
           "  contact     - Display direct email and social handles",
           "  clear       - Clear the terminal screen"
         );
@@ -50,7 +50,7 @@ export default function CommandCenter({ soundEffects }) {
       case 'whoami':
         responses.push(
           `NAME: ${profileData.name}`,
-          `PROGRAM: 2nd Year B.Tech CSE (AI/ML)`,
+          `PROGRAM: B.Tech CSE (AI/ML) Undergrad`,
           `INSTITUTION: ${profileData.college} (AKTU)`,
           `LOCATION: ${profileData.location}`,
           `FOCUS: C++, Data Structures & Algorithms, React, Node.js, AI/ML`
@@ -72,13 +72,14 @@ export default function CommandCenter({ soundEffects }) {
         break;
 
       case 'academics':
+      case 'education':
         responses.push(
-          "ACADEMIC METRICS:",
-          "  • Class 10th: 87.4% Aggregate (Distinction)",
-          "  • Class 12th: 89.2% Aggregate (PCM Honors)",
-          "  • JEE Main: 90.0% Percentile (NTA Qualified)",
-          "  • B.Tech Sem 1 (AKTU): 7.5 SGPA",
-          "  • B.Tech Sem 2 (Mirai): 8.0 SGPA"
+          "EDUCATION & BENCHMARKS:",
+          "  • Degree: B.Tech CSE (AI/ML) Undergrad",
+          `  • Institution: ${profileData.college} & AKTU (2023 - 2027)`,
+          "  • National Exam: JEE Main (90.0%ile - Top 10% All-India)",
+          "  • Open Source: 17 Merged PRs in Meta, Apple, Adobe, AWS, NVIDIA, Google",
+          "  • Focus: Machine Learning, Distributed Systems & Modern Web Architecture"
         );
         break;
 
@@ -147,14 +148,14 @@ export default function CommandCenter({ soundEffects }) {
             <div className="flex items-center justify-between border-b border-[#27272A] pb-3">
               <span className="font-mono text-xs text-[#06B6D4] font-bold flex items-center gap-2">
                 <GraduationCap className="w-4 h-4 text-[#7C3AED]" />
-                ACADEMIC SUMMARY
+                EDUCATION STATUS
               </span>
-              <span className="text-[10px] font-mono text-[#8B5CF6]">YEAR 2</span>
+              <span className="text-[10px] font-mono text-[#8B5CF6]">UNDERGRAD</span>
             </div>
             <div className="grid grid-cols-2 gap-3 font-mono text-xs">
               <div className="p-3 rounded-xl bg-[#0A0A0A] border border-[#27272A]">
-                <span className="text-[10px] text-[#A1A1AA] block">MIRAI SEM 2</span>
-                <span className="text-xl font-bold text-[#06B6D4]">8.0 SGPA</span>
+                <span className="text-[10px] text-[#A1A1AA] block">SPECIALIZATION</span>
+                <span className="text-sm font-bold text-[#06B6D4]">CSE (AI/ML)</span>
               </div>
               <div className="p-3 rounded-xl bg-[#0A0A0A] border border-[#27272A]">
                 <span className="text-[10px] text-[#A1A1AA] block">JEE MAIN</span>

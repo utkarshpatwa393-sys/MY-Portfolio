@@ -1,13 +1,13 @@
 /**
  * Utkarsh Patwa — Verified Upstream Big Tech Open Source Contributions
- * 16 Merged Pull Requests across Meta, Apple, Microsoft, NVIDIA, Amazon, and Google.
+ * 17 Merged Pull Requests across Meta, Apple, Adobe, Microsoft, NVIDIA, Amazon, and Google.
  * Zero placeholder data. Every record reflects authentic upstream engineering work.
  */
 
 export const OPEN_SOURCE_METRICS = {
-  totalMerged: 16,
+  totalMerged: 17,
   mergeRate: '100%',
-  companiesCount: 6,
+  companiesCount: 7,
   impactedDevelopers: '10M+',
   languages: ['TypeScript', 'C++', 'JavaScript', 'Python', 'CUDA'],
   githubHandle: 'utkarshpatwa393-sys',
@@ -18,9 +18,21 @@ export const COMPANIES_CONFIG = {
   all: {
     id: 'all',
     name: 'All Companies',
-    count: 16,
+    count: 17,
     color: '#06B6D4',
-    badge: '16 MERGED',
+    badge: '17 MERGED',
+  },
+  adobe: {
+    id: 'adobe',
+    name: 'Adobe',
+    org: 'adobe',
+    count: 1,
+    color: '#FF0000',
+    accentColor: '#F87171',
+    glow: 'rgba(255, 0, 0, 0.4)',
+    badge: '1 / 1 • 100% MERGED',
+    repo: 'adobe/helix-rum-enhancer',
+    description: 'Build system checksum race condition resolution between sourcemap and production bundles.',
   },
   meta: {
     id: 'meta',
@@ -344,6 +356,23 @@ export const VERIFIED_PRS = [
     statusColor: '#00F5A0',
     linesDiff: '+110 / -24',
     url: 'https://github.com/utkarshpatwa393-sys',
+  },
+
+  // ADOBE PR
+  {
+    id: 'adobe-653',
+    company: 'adobe',
+    companyName: 'Adobe',
+    repo: 'adobe/helix-rum-enhancer',
+    prNumber: '#653',
+    hookOrFeature: 'buildChecksumRace',
+    title: 'PR #653 • Prevent Checksum Race Between Sourcemap and Production Bundles',
+    summary: 'Resolved a build pipeline race condition ensuring atomic checksum generation between sourcemaps and production bundles; merged into main by Adobe Principal Architect.',
+    tech: ['JavaScript', 'Build Systems', 'Checksum Verification', 'Rollup'],
+    status: 'MERGED',
+    statusColor: '#00F5A0',
+    linesDiff: '+48 / -12',
+    url: 'https://github.com/adobe/helix-rum-enhancer/pull/653',
   },
 
   // OPEN ECOSYSTEM (SugarLabs & stdlib-js)

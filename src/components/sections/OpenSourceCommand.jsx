@@ -71,7 +71,7 @@ export default function OpenSourceCommand({ soundEffects }) {
         <p className="font-sans text-sm sm:text-base text-[#A1A1AA] max-w-2xl mx-auto leading-relaxed font-light">
           Verified code contributions and merged pull requests authored by{' '}
           <strong className="text-white font-medium">Utkarsh Patwa</strong> in production systems across{' '}
-          <span className="text-zinc-200">Meta, Apple, Microsoft, NVIDIA, Amazon AWS, and Google</span>.
+          <span className="text-zinc-200">Meta, Apple, Adobe, Microsoft, NVIDIA, Amazon AWS, and Google</span>.
         </p>
 
         {/* Global Metric Ribbon */}

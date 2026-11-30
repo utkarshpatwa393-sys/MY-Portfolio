@@ -4,23 +4,23 @@ import utkarshPhoto from '../assets/profile/utkarsh_patwa.jpg';
 export const profileData = {
   name: "Utkarsh Patwa",
   photo: utkarshPhoto,
-  role: "CSE — AI/ML Student",
+  role: "CSE — AI/ML Undergrad",
 
   website: "https://utkarshpatwa.live",
   domain: "utkarshpatwa.live",
-  currentStatus: "2nd Year B.Tech CSE (AI/ML) Student",
+  currentStatus: "B.Tech CSE (AI/ML) Undergrad",
   college: "Mirai School of Technology",
   degree: "B.Tech Computer Science & Engineering — Artificial Intelligence & Machine Learning",
   university: "AKTU (Dr. A.P.J. Abdul Kalam Technical University)",
   location: "Delhi, India",
-  currentYear: "2nd Year",
+  currentYear: "Undergrad",
   level: "DEVELOPER (LEVEL 02)",
   mission: "BUILDING • LEARNING • EXPLORING",
   tagline: "Code. Build. Break. Rebuild.",
   subTagline: "Engineering intelligent digital realms, algorithmic problem solving & modern web architectures.",
   
   bio: {
-    lead: "Second-year B.Tech CSE (AI/ML) student at Mirai School of Technology & AKTU with an insatiable hunger to construct high-performance digital systems.",
+    lead: "B.Tech CSE (AI/ML) undergraduate student at Mirai School of Technology & AKTU with an insatiable hunger to construct high-performance digital systems.",
     paragraphs: [
       "I approach software engineering with a builder's curiosity and a problem solver's rigor. My focus spans foundational computer science in C/C++, modern full-stack web applications with React and Node.js, and the burgeoning horizons of Artificial Intelligence and Machine Learning.",
       "Rather than claiming false mastery, I embrace continuous evolution: testing ideas through code, analyzing data with clarity, and crafting interactive digital experiences that challenge conventional boundaries.",
@@ -34,8 +34,8 @@ export const profileData = {
   },
 
   stats: [
-    { label: "Current Year", value: "2nd Year", detail: "B.Tech CSE-AI/ML" },
-    { label: "Mirai SGPA (Sem 2)", value: "8.0", detail: "Peak Semester Performance" },
+    { label: "Degree Level", value: "Undergrad", detail: "B.Tech CSE-AI/ML" },
+    { label: "Open Source", value: "17 PRs", detail: "Meta, Apple, Adobe, AWS, NVIDIA" },
     { label: "JEE Main", value: "90%", detail: "National Benchmark" },
     { label: "Code Arenas", value: "4+", detail: "Active Problem Solving" },
   ],

@@ -12,13 +12,33 @@ import SectionHeading from '../common/SectionHeading';
 
 const MILESTONES = [
   {
+    year: '2024 - Present',
+    level: 'Global Open Source Impact',
+    title: 'Big Tech Open Source Architecture',
+    institution: 'Meta • Apple • Adobe • AWS • NVIDIA • Microsoft • Google',
+    metric: '17 Upstream Merged PRs',
+    description: 'Authored and upstreamed mission-critical pull requests across world-class developer engines, runtime frameworks, and build pipelines.',
+    highlights: ['Meta (8 Merged PRs)', 'Apple (3 Merged PRs)', 'Adobe (PR #653)', 'NVIDIA & AWS Patches'],
+    icon: Award,
+  },
+  {
     year: '2023 - Present',
-    level: 'Undergraduate Degree',
+    level: 'Intelligent Systems & Applications',
+    title: 'Full-Stack & Autonomous AI Systems',
+    institution: 'Independent Engineering & Live Platforms',
+    metric: '5+ Production Platforms',
+    description: 'Designed and deployed scalable architectures including 30 FPS video buffer pipelines (RAAHI), e-commerce engines, and RAG knowledge systems.',
+    highlights: ['RAAHI Live Traffic System', 'RAG Neural Query Engine', 'NyayaSahayak Legal AI'],
+    icon: BookOpen,
+  },
+  {
+    year: '2023 - 2027',
+    level: 'Undergraduate Engineering',
     title: 'B.Tech in Computer Science & Engineering (AI/ML)',
     institution: 'Mirai School of Technology & Dr. A.P.J. Abdul Kalam Technical University (AKTU)',
-    metric: 'Current SGPA: 8.0 (Mirai) / 7.5 (AKTU)',
-    description: 'Pursuing foundational computer science, object-oriented design, advanced data structures, and machine learning specializations.',
-    highlights: ['DSA with C++', 'Full-Stack Web Engineering', 'Machine Learning Foundations'],
+    metric: 'Undergrad (2023 - 2027)',
+    description: 'Immersed in foundational computer science, object-oriented design in C++, advanced data structures, and machine learning architectures.',
+    highlights: ['DSA in C++ (250+ Solved)', 'Distributed & Full-Stack Systems', 'Machine Learning Foundations'],
     icon: Cpu,
   },
   {
@@ -28,28 +48,8 @@ const MILESTONES = [
     institution: 'National Testing Agency (NTA)',
     metric: '90.0% Percentile',
     description: 'Qualified premier national engineering competitive examination testing advanced Physics, Chemistry, and Mathematics.',
-    highlights: ['Qualified for Advanced', 'Top 10% nationally in PCM rigor'],
+    highlights: ['Top 10% All-India Rank', 'Advanced Analytical Problem Solving'],
     icon: Target,
-  },
-  {
-    year: '2022 - 2023',
-    level: 'Senior Secondary Education',
-    title: 'Class 12th Board Examination (CBSE)',
-    institution: 'Senior Secondary School, Delhi',
-    metric: '89.2% Aggregate',
-    description: 'Specialized in Physics, Chemistry, and Mathematics stream with high academic distinction.',
-    highlights: ['Distinction in Mathematics', 'Physics & Chemistry Core Honors'],
-    icon: Award,
-  },
-  {
-    year: '2020 - 2021',
-    level: 'Secondary Education',
-    title: 'Class 10th Board Examination (CBSE)',
-    institution: 'Secondary School, Delhi',
-    metric: '87.4% Aggregate',
-    description: 'Built solid foundational roots across science, mathematics, and analytical reasoning.',
-    highlights: ['Academic Excellence Award', 'High Distinction in Science'],
-    icon: GraduationCap,
   },
 ];
 
@@ -57,10 +57,10 @@ export default function JourneyTimeline() {
   return (
     <section id="chronicles" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       <SectionHeading
-        tag="ACADEMIC JOURNEY"
+        tag="ENGINEERING JOURNEY"
         number="02"
-        title="Education & Milestones"
-        subtitle="A chronological progression from foundational secondary education to competitive engineering and AI studies."
+        title="Milestones & Trajectory"
+        subtitle="A chronological progression through competitive engineering benchmarks, intelligent systems, and upstream open-source milestones."
       />
 
       <div className="relative mt-14">
