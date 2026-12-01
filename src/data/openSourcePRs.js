@@ -1,11 +1,11 @@
 /**
  * Utkarsh Patwa — Verified Upstream Big Tech Open Source Contributions
- * 17 Merged Pull Requests across Meta, Apple, Adobe, Microsoft, NVIDIA, Amazon, and Google.
+ * 18 Merged Pull Requests across Meta, Apple, Microsoft, Adobe, NVIDIA, Amazon, and Google.
  * Zero placeholder data. Every record reflects authentic upstream engineering work.
  */
 
 export const OPEN_SOURCE_METRICS = {
-  totalMerged: 17,
+  totalMerged: 18,
   mergeRate: '100%',
   companiesCount: 7,
   impactedDevelopers: '10M+',
@@ -18,9 +18,9 @@ export const COMPANIES_CONFIG = {
   all: {
     id: 'all',
     name: 'All Companies',
-    count: 17,
+    count: 18,
     color: '#06B6D4',
-    badge: '17 MERGED',
+    badge: '18 MERGED',
   },
   adobe: {
     id: 'adobe',
@@ -62,13 +62,13 @@ export const COMPANIES_CONFIG = {
     id: 'microsoft',
     name: 'Microsoft',
     org: 'microsoft',
-    count: 1,
+    count: 2,
     color: '#00A4EF',
     accentColor: '#38BDF8',
     glow: 'rgba(0, 164, 239, 0.4)',
-    badge: '1 / 1 • 100% MERGED',
-    repo: 'microsoft/fluentui',
-    description: 'Listener teardown memory leak remediation in enterprise UI component lifecycle.',
+    badge: '2 / 2 • 100% MERGED',
+    repo: 'microsoft/TypeChat & fluentui',
+    description: 'Typed Zod schema emission for Set/Map collections & listener teardown leak remediation.',
   },
   nvidia: {
     id: 'nvidia',
@@ -290,7 +290,22 @@ export const VERIFIED_PRS = [
     url: 'https://github.com/utkarshpatwa393-sys',
   },
 
-  // MICROSOFT PR
+  // MICROSOFT PRs
+  {
+    id: 'msft-535',
+    company: 'microsoft',
+    companyName: 'Microsoft',
+    repo: 'microsoft/TypeChat',
+    prNumber: '#535',
+    hookOrFeature: 'zodCollections',
+    title: 'PR #535 • Emit Typed Zod Schemas for Set and Map Collections (#451)',
+    summary: 'Extended TypeChat Zod validator to synthesize typed TypeScript schemas and validation logic for Set<T> and Map<K, V> collections with comprehensive test coverage.',
+    tech: ['TypeScript', 'Zod', 'Schema Validation', 'AI Tooling'],
+    status: 'MERGED',
+    statusColor: '#00F5A0',
+    linesDiff: '+242 / -4',
+    url: 'https://github.com/microsoft/TypeChat/pull/535',
+  },
   {
     id: 'msft-531',
     company: 'microsoft',

@@ -68,7 +68,7 @@ const CODE_TABS = [
 ];
 
 const STATS_RIBBON = [
-  { value: '17', label: 'Big Tech Merged PRs', sub: 'Meta, Apple, Adobe, AWS, NVIDIA' },
+  { value: '18', label: 'Big Tech Merged PRs', sub: 'Meta, Apple, Microsoft, Adobe, NVIDIA' },
   { value: '250+', label: 'DSA Problems Solved', sub: 'LeetCode & Competitive Platforms' },
   { value: '5+', label: 'Production Platforms', sub: 'Full-Stack & Intelligent Systems' },
   { value: 'Undergrad', label: 'B.Tech CSE (AI/ML)', sub: 'Mirai School of Technology' },

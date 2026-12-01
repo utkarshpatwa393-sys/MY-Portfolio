@@ -40,8 +40,8 @@ const ACADEMIC_CARDS = [
   },
   {
     tag: 'BIG TECH OPEN SOURCE',
-    score: '17 Merged',
-    desc: 'Verified upstream contributions across Meta, Apple, Adobe, AWS, NVIDIA & Google.',
+    score: '18 Merged',
+    desc: 'Verified upstream contributions across Meta, Apple, Microsoft, Adobe, AWS, NVIDIA & Google.',
     icon: Award,
     color: '#10B981',
     pct: 100,

@@ -78,7 +78,7 @@ export default function CommandCenter({ soundEffects }) {
           "  • Degree: B.Tech CSE (AI/ML) Undergrad",
           `  • Institution: ${profileData.college} & AKTU (2023 - 2027)`,
           "  • Production Systems: 5+ Deployed Apps (RAAHI, E-Commerce, RAG Engine)",
-          "  • Open Source: 17 Merged PRs in Meta, Apple, Adobe, AWS, NVIDIA, Google",
+          "  • Open Source: 18 Merged PRs in Meta, Apple, Microsoft, Adobe, AWS, NVIDIA, Google",
           "  • Focus: Machine Learning, Distributed Systems & Modern Web Architecture"
         );
         break;

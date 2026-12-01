@@ -16,9 +16,9 @@ const MILESTONES = [
     level: 'Global Open Source Impact',
     title: 'Big Tech Open Source Architecture',
     institution: 'Meta • Apple • Adobe • AWS • NVIDIA • Microsoft • Google',
-    metric: '17 Upstream Merged PRs',
-    description: 'Authored and upstreamed mission-critical pull requests across world-class developer engines, runtime frameworks, and build pipelines.',
-    highlights: ['Meta (8 Merged PRs)', 'Apple (3 Merged PRs)', 'Adobe (PR #653)', 'NVIDIA & AWS Patches'],
+    metric: '18 Upstream Merged PRs',
+    description: 'Authored and upstreamed mission-critical pull requests across world-class developer engines, TypeScript/AI schema validators, and build pipelines.',
+    highlights: ['Meta (8 Merged PRs)', 'Apple (3 Merged PRs)', 'Microsoft TypeChat #535', 'Adobe #653, NVIDIA & AWS'],
     icon: Award,
   },
   {
