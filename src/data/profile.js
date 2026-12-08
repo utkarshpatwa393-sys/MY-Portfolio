@@ -35,7 +35,7 @@ export const profileData = {
 
   stats: [
     { label: "Degree Level", value: "Undergrad", detail: "B.Tech CSE-AI/ML" },
-    { label: "Open Source", value: "18 PRs", detail: "Meta, Apple, Microsoft, Adobe, NVIDIA" },
+    { label: "Open Source", value: "20 PRs", detail: "Meta, Apple, Microsoft, Adobe, PostHog, Mattermost" },
     { label: "Production Apps", value: "5+", detail: "Live Deployed Systems" },
     { label: "Code Arenas", value: "4+", detail: "Active Problem Solving" },
   ],

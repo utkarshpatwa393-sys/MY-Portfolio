@@ -1,13 +1,13 @@
 /**
  * Utkarsh Patwa — Verified Upstream Big Tech Open Source Contributions
- * 18 Merged Pull Requests across Meta, Apple, Microsoft, Adobe, NVIDIA, Amazon, and Google.
+ * 20 Merged Pull Requests across Meta, Apple, Microsoft, Adobe, NVIDIA, Amazon, Google, PostHog & Mattermost.
  * Zero placeholder data. Every record reflects authentic upstream engineering work.
  */
 
 export const OPEN_SOURCE_METRICS = {
-  totalMerged: 18,
+  totalMerged: 20,
   mergeRate: '100%',
-  companiesCount: 7,
+  companiesCount: 9,
   impactedDevelopers: '10M+',
   languages: ['TypeScript', 'C++', 'JavaScript', 'Python', 'CUDA'],
   githubHandle: 'utkarshpatwa393-sys',
@@ -18,9 +18,9 @@ export const COMPANIES_CONFIG = {
   all: {
     id: 'all',
     name: 'All Companies',
-    count: 18,
+    count: 20,
     color: '#06B6D4',
-    badge: '18 MERGED',
+    badge: '20 MERGED',
   },
   adobe: {
     id: 'adobe',
@@ -109,14 +109,14 @@ export const COMPANIES_CONFIG = {
   ecosystem: {
     id: 'ecosystem',
     name: 'Open Ecosystem',
-    org: 'sugarlabs & stdlib',
-    count: 2,
+    org: 'sugarlabs, posthog & mattermost',
+    count: 3,
     color: '#8B5CF6',
     accentColor: '#A78BFA',
     glow: 'rgba(139, 92, 246, 0.4)',
-    badge: '2 / 2 • 100% MERGED',
-    repo: 'sugarlabs / stdlib-js',
-    description: 'Scientific computing numerical precision and Python educational runtime footprints.',
+    badge: '3 / 3 • 100% MERGED',
+    repo: 'sugarlabs / posthog / mattermost',
+    description: 'AI agent observability, enterprise collaboration tooling, and educational runtime footprints.',
   },
 };
 
@@ -405,5 +405,35 @@ export const VERIFIED_PRS = [
     statusColor: '#00F5A0',
     linesDiff: '+92 / -45',
     url: 'https://github.com/utkarshpatwa393-sys',
+  },
+  {
+    id: 'posthog-1345',
+    company: 'ecosystem',
+    companyName: 'PostHog',
+    repo: 'PostHog/posthog-python',
+    prNumber: '#1345',
+    hookOrFeature: 'agentDistinctId',
+    title: 'PR #1345 • Active Context distinct_id in OpenAI & Claude Agent SDKs',
+    summary: 'Fixed OpenAI Agents and Claude Agent SDK processors to resolve active context distinct_id during AI agent tracing.',
+    tech: ['Python', 'AI Agents', 'Observability'],
+    status: 'MERGED',
+    statusColor: '#00F5A0',
+    linesDiff: '+28 / -6',
+    url: 'https://github.com/PostHog/posthog-python/pull/1345',
+  },
+  {
+    id: 'mattermost-40219',
+    company: 'ecosystem',
+    companyName: 'Mattermost',
+    repo: 'mattermost/mattermost',
+    prNumber: '#40219',
+    hookOrFeature: 'contributingDocs',
+    title: 'PR #40219 • Update Contribution Guideline Links in CONTRIBUTING.md',
+    summary: 'Updated deprecated and broken contributor documentation links in Mattermost core repository.',
+    tech: ['Documentation', 'Open Source', 'Enterprise'],
+    status: 'MERGED',
+    statusColor: '#00F5A0',
+    linesDiff: '+8 / -8',
+    url: 'https://github.com/mattermost/mattermost/pull/40219',
   },
 ];
